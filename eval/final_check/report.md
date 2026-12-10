@@ -1,5 +1,8 @@
 # Final check
 
+> **Note (2026-12-10):** The 10 FAIL rows in step 5 below happened only because git had not been set up when this check ran (no `.gitignore`, not a git repository). Git was set up afterwards. The repository leak check now passes on the pushed `main` branch: `.env`, the key store, logs, `chroma_db/` and the answer key are all ignored and not tracked, and no API key appears in any pushed file.
+
+
 | Step | Check | Result | Reason (FAIL/SKIPPED) |
 | --- | --- | --- | --- |
 | 1 e2e | Q1-35 answer + citation (strict) | PASS |  |

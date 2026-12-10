@@ -86,11 +86,24 @@ Regenerate the diagram with `python3 agent.py` (writes `docs/graph.md` and `docs
 
 ## Run with Docker
 
+First time, from a fresh clone:
+
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...      # used at run time by the api service only; never stored in the image
+git clone https://github.com/gogsy-ke/secure-knowledge-assistant.git
+cd secure-knowledge-assistant
+cp .env.example .env                     # then edit .env: set ANTHROPIC_API_KEY to your own key
 docker compose up --build -d             # api on http://localhost:8000, MCP on http://localhost:8001/mcp
-docker compose ps                        # wait for both services to show "healthy"
+docker compose ps                        # wait until both services show "healthy" (first build takes several minutes)
+docker compose run --rm api python create_key.py --seed-dev   # prints hr_key, finance_key, general_key once: copy them
+KEY=kb_...                               # e.g. the hr_key value just printed
+curl -s http://localhost:8000/ask -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
+     -d '{"question": "How many days of annual leave do employees get?"}'
+# {"status":"answered","answer":"Full-time employees receive 24 days of paid annual leave ...","citations":[...Leave Policy v2.0...]}
 ```
+
+`.env` holds your Anthropic key and the two settings. It is ignored by git and never copied into the image. A key exported in your shell (`export ANTHROPIC_API_KEY=...`) takes precedence over the one in `.env`.
+
+The answer key used for evaluation (`test_questions_all.md`) is **not included** in this repository. Its questions and expected answers are transcribed in `eval_cases.py`.
 
 Verified on Ubuntu 24.04 with Docker 29.1.3 and Compose 2.40.3: `/health` returned ok, `/ask` and MCP without a key returned 401, and `/ask` with hr_key returned 24 days citing Leave Policy v2.0.
 
