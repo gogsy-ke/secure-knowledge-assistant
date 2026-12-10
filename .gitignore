@@ -1,0 +1,31 @@
+# Secrets and settings: never committed. A placeholder-only .env.example may be tracked.
+.env
+.env.*
+!.env.example
+
+# API key store (SHA-256 hashes, still private) and its temp file
+data/
+*api_keys*
+*.tmp
+
+# Runtime state
+logs/
+*.jsonl
+chroma_db/
+
+# The answer key: never committed, never indexed (matches any folder)
+test_questions_all.md
+
+# Python and model caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.cache/
+hf-cache/
+.pytest_cache/
+
+# Editor and tool state
+.claude/
+.vscode/
+.idea/

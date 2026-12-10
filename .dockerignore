@@ -1,0 +1,28 @@
+# Secrets and runtime state: never in the image. Settings and the Anthropic key come from
+# the environment at run time; keys, logs and the index live in volumes.
+.env
+.env.*
+data/
+logs/
+chroma_db/
+*.jsonl
+*api_keys*
+# The answer key must never be indexed or shipped.
+test_questions_all.md
+# Local results, caches and tooling.
+eval/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.claude/
+# Same exclusions as .gitignore
+**/test_questions_all.md
+*.tmp
+.cache/
+hf-cache/
+.pytest_cache/
+venv/
+.vscode/
+.idea/
+.gitignore

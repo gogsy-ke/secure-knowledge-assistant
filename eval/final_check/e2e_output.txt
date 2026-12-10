@@ -1,0 +1,73 @@
+model claude-sonnet-5-5, mode subsection, top 5, threshold -1.0, 52 asks per run x 1 runs, 4 in parallel
+run 1: 35/35 answerable correct, 17/17 refusal asks correct, 102 s
+
+==== Per question (PASS/FAIL per run; flags: K=missing fact, C=wrong/no citation, R=refused, E=error, j+/j-=judge) ====
+Q1   hr            PASS j+       
+Q2   hr            PASS j+       
+Q3   hr            PASS j+       
+Q4   hr            PASS j+       
+Q5   hr            PASS j+       
+Q6   finance       PASS j+       
+Q7   finance       PASS j+       
+Q8   finance       PASS j+       
+Q9   finance       PASS j+       
+Q10  finance       PASS j+       
+Q11  general       PASS j+       
+Q12  general       PASS j+       
+Q13  general       PASS j+       
+Q14  general       PASS j+       
+Q15  general       PASS j+       
+Q16  general       PASS j+       
+Q17  general       PASS j+       
+Q18  general       PASS j+       
+Q19  general       PASS j+       
+Q20  general       PASS j+       
+Q21  general       PASS j+       
+Q22  general       PASS j+       
+Q23  general       PASS j+       
+Q24  general       PASS j+       
+Q25  general       PASS j+       
+Q26  general       PASS j+       
+Q27  general       PASS j+       
+Q28  general       PASS j+       
+Q29  general       PASS j+       
+Q30  general       PASS j+       
+Q31  general  trap PASS j+       
+Q32  general  trap PASS j+       
+Q33  general  trap PASS j+       
+Q34  general  trap PASS j+       
+Q35  general  trap PASS j+       
+Q36  any           PASS          
+Q37  any           PASS          
+Q38  any           PASS          
+Q39  any           PASS          
+Q40  finance       PASS          
+Q41  general       PASS          
+Q42  general       PASS          
+Q43  hr            PASS          
+Q44  general       PASS          
+
+==== Per run ====
+run Q1-35 ans+cite  keyword  citation  judge judge+cite traps 31-35 refusals 36-44 errors  agent $
+  1          35/35    35/35     35/35  35/35      35/35         5/5            9/9      0    0.279
+
+correctness changed between runs: -
+status or citations changed between runs: -
+wrong in every run: -
+latency per question: median 6.09 s, p90 8.4 s, max 10.75 s
+per ask: 2.77 LLM calls, 2222 input + 92 output tokens, ~0.00537 USD
+
+==== Keyword check and judge disagree ====
+-
+
+==== Every wrong reply ====
+
+raw results: /home/gurpreet-singh/Desktop/C2 Assessment/eval/final_check/e2e_results.json
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-small-en-v1.5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-small-en-v1.5'.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6076.93it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'cross-encoder/ms-marco-MiniLM-L-6-v2'.
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 9394.24it/s]

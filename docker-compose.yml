@@ -1,0 +1,63 @@
+# docker compose up --build    ->  /ask API on http://localhost:8000, MCP on http://localhost:8001/mcp
+#
+# Both services run the same image. Settings (RERANK_THRESHOLD, LLM_MODEL) come from .env at
+# run time; ANTHROPIC_API_KEY is passed through from your shell and never stored in the image.
+# Ports are published on 127.0.0.1 only: use a reverse proxy with TLS to expose them further.
+
+x-app: &app
+  build: .
+  image: secure-knowledge:latest
+  env_file: .env
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *app
+    command: ["python", "api.py"]
+    environment:
+      - ANTHROPIC_API_KEY                         # from your shell; only the API calls Claude
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - KEY_STORE_PATH=/app/data/api_keys.json
+      - AUDIT_LOG_PATH=/app/logs/api_audit.jsonl
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - keys:/app/data          # key store (hashes only), shared with mcp
+      - logs:/app/logs          # audit logs, one file per service
+      - index_api:/app/chroma_db  # vector index, built on first start if missing
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s        # first start builds the index and loads both models
+
+  mcp:
+    <<: *app
+    command: ["python", "mcp_server.py"]
+    environment:
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8001
+      - KEY_STORE_PATH=/app/data/api_keys.json
+      - AUDIT_LOG_PATH=/app/logs/mcp_audit.jsonl
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - keys:/app/data
+      - logs:/app/logs
+      - index_mcp:/app/chroma_db
+    healthcheck:
+      # A TCP connect, not an HTTP request: every unauthenticated HTTP request gets a 401 and an
+      # audit line, so an HTTP probe would fill the audit log with health checks.
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8001), timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  keys:
+  logs:
+  index_api:   # one index per service, so two first starts never write the same files
+  index_mcp:
